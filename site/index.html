@@ -1,140 +1,152 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Service Status Dashboard</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Status Dashboard - Release v2</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <div class="container">
 
-  <header class="header">
-    <div>
-      <h1>Service Status Dashboard</h1>
-      <p>IT Operations · Demo Environment</p>
-    </div>
+<header class="header">
 
-    <span class="release">Release v1</span>
-  </header>
+<div>
+<h1>Service Status Dashboard</h1>
+<p>IT Operations · Demo Environment</p>
+</div>
 
-  <div class="banner">
-    Some services are affected
-  </div>
+<div class="release">
+Release v2
+</div>
 
-  <div class="summary">
+</header>
 
-    <div class="card operational">
-      <h2>1</h2>
-      <p>Operational</p>
-    </div>
+<div class="banner">
+⚠ Some services are affected
+</div>
 
-    <div class="card degraded">
-      <h2>1</h2>
-      <p>Degraded</p>
-    </div>
+<div class="summary">
 
-    <div class="card outage">
-      <h2>1</h2>
-      <p>Outage</p>
-    </div>
+<div class="card operational">
+<h2>2</h2>
+<p>Operational</p>
+</div>
 
-  </div>
+<div class="card degraded">
+<h2>0</h2>
+<p>Degraded</p>
+</div>
 
-  <section class="services">
+<div class="card outage">
+<h2>1</h2>
+<p>Outage</p>
+</div>
 
-    <div class="service-header">
-      <h2>Service Status</h2>
+</div>
 
-      <div>
-        <label for="statusFilter">Filter by status</label>
+<div class="controls">
 
-        <select id="statusFilter">
-          <option value="All">All statuses</option>
-          <option value="Operational">Operational</option>
-          <option value="Degraded">Degraded</option>
-          <option value="Outage">Outage</option>
-        </select>
-      </div>
-    </div>
+<input
+type="text"
+id="searchBox"
+placeholder="Search service...">
 
-    <table>
+<select id="statusFilter">
+<option value="All">All statuses</option>
+<option value="Operational">Operational</option>
+<option value="Degraded">Degraded</option>
+<option value="Outage">Outage</option>
+</select>
 
-      <thead>
-        <tr>
-          <th>Service</th>
-          <th>Status</th>
-          <th>Latest Update</th>
-        </tr>
-      </thead>
+</div>
 
-      <tbody id="serviceTableBody"></tbody>
+<section class="services">
 
-    </table>
+<table>
 
-  </section>
+<thead>
+<tr>
+<th>Service</th>
+<th>Status</th>
+<th>Latest Update</th>
+</tr>
+</thead>
 
-  <section class="incident">
+<tbody id="serviceTableBody"></tbody>
 
-    <h2>Report an Incident</h2>
+</table>
 
-    <form id="incident-form">
+<div id="empty-state">
+No services match this status.
+</div>
 
-      <div class="form-group">
+</section>
 
-        <label for="serviceSelect">
-          Service
-        </label>
+<section class="incident">
 
-        <select id="serviceSelect">
-          <option value="">
-            Select a service
-          </option>
+<h2>Report an Incident</h2>
 
-          <option>
-            Employee Portal
-          </option>
+<form id="incident-form">
 
-          <option>
-            Payments API
-          </option>
+<label>Service</label>
 
-          <option>
-            Notification Service
-          </option>
+<select id="serviceSelect">
 
-        </select>
+<option value="">
+Select a service
+</option>
 
-        <span class="error" id="serviceError"></span>
+<option>
+Employee Portal
+</option>
 
-      </div>
+<option>
+Payments API
+</option>
 
-      <div class="form-group">
+<option>
+Notification Service
+</option>
 
-        <label for="summary">
-          Incident Summary
-        </label>
+</select>
 
-        <textarea
-          id="summary"
-          rows="4"
-          placeholder="Describe what happened"
-        ></textarea>
+<span class="error" id="serviceError"></span>
 
-        <span class="error" id="summaryError"></span>
+<label>Incident Summary</label>
 
-      </div>
+<textarea
+id="summary"
+rows="4"
+placeholder="Describe what happened"></textarea>
 
-      <button type="submit">
-        Submit Demo Report
-      </button>
+<div class="counter">
+<span id="charCount">0</span>/120 Characters
+</div>
 
-    </form>
+<span class="error" id="summaryError"></span>
 
-    <div id="successMessage"></div>
+<button type="submit">
+Submit Demo Report
+</button>
 
-  </section>
+</form>
+
+<div id="successMessage"></div>
+
+</section>
+
+<footer>
+
+Last Updated:
+<span id="lastUpdated"></span>
+
+<br><br>
+
+© Service Status Dashboard Release v2
+
+</footer>
 
 </div>
 

@@ -1,114 +1,153 @@
 const services = [
 {
-  name: "Employee Portal",
-  status: "Operational",
-  update: "Sign-in and navigation are working normally."
+name: "Employee Portal",
+status: "Operational",
+update: "Sign-in and navigation are working normally."
 },
 {
-  name: "Payments API",
-  status: "Degraded",
-  update: "Payment confirmations may take longer than usual."
+name: "Payments API",
+status: "Operational",
+update: "Payment confirmations are back to normal."
 },
 {
-  name: "Notification Service",
-  status: "Outage",
-  update: "Email notifications are temporarily unavailable."
+name: "Notification Service",
+status: "Outage",
+update: "Email notifications are temporarily unavailable."
 }
 ];
 
 const tableBody =
 document.getElementById("serviceTableBody");
 
-function renderServices(filter = "All") {
+function renderServices(){
 
-  tableBody.innerHTML = "";
+const filter =
+document.getElementById("statusFilter").value;
 
-  const filtered =
-  filter === "All"
-  ? services
-  : services.filter(
-      service => service.status === filter
-    );
+const search =
+document.getElementById("searchBox")
+.value
+.toLowerCase();
 
-  filtered.forEach(service => {
+tableBody.innerHTML = "";
 
-    tableBody.innerHTML += `
-      <tr>
-        <td>${service.name}</td>
+const filtered = services.filter(service => {
 
-        <td>
-          <span class="badge ${service.status.toLowerCase()}">
-            ${service.status}
-          </span>
-        </td>
+const statusMatch =
+filter === "All" ||
+service.status === filter;
 
-        <td>${service.update}</td>
-      </tr>
-    `;
-  });
+const searchMatch =
+service.name
+.toLowerCase()
+.includes(search);
+
+return statusMatch && searchMatch;
+});
+
+const emptyState =
+document.getElementById("empty-state");
+
+if(filtered.length === 0){
+emptyState.style.display = "block";
+}else{
+emptyState.style.display = "none";
+}
+
+filtered.forEach(service => {
+
+tableBody.innerHTML += `
+<tr>
+<td>${service.name}</td>
+<td>
+<span class="badge ${service.status.toLowerCase()}">
+${service.status}
+</span>
+</td>
+<td>${service.update}</td>
+</tr>
+`;
+});
 }
 
 renderServices();
 
 document
 .getElementById("statusFilter")
-.addEventListener("change", function() {
+.addEventListener("change", renderServices);
 
-  renderServices(this.value);
+document
+.getElementById("searchBox")
+.addEventListener("input", renderServices);
+
+const summaryBox =
+document.getElementById("summary");
+
+summaryBox.addEventListener("input", () => {
+
+document.getElementById("charCount")
+.textContent =
+summaryBox.value.length;
 
 });
+
+document.getElementById(
+"lastUpdated"
+).textContent =
+new Date().toLocaleString();
 
 document
 .getElementById("incident-form")
 .addEventListener("submit", function(e){
 
-  e.preventDefault();
+e.preventDefault();
 
-  const service =
-  document.getElementById("serviceSelect").value;
+const service =
+document.getElementById("serviceSelect")
+.value;
 
-  const summary =
-  document.getElementById("summary")
-  .value
-  .trim();
+const summary =
+summaryBox.value.trim();
 
-  const serviceError =
-  document.getElementById("serviceError");
+const serviceError =
+document.getElementById("serviceError");
 
-  const summaryError =
-  document.getElementById("summaryError");
+const summaryError =
+document.getElementById("summaryError");
 
-  const success =
-  document.getElementById("successMessage");
+const success =
+document.getElementById("successMessage");
 
-  serviceError.textContent = "";
-  summaryError.textContent = "";
-  success.textContent = "";
+serviceError.textContent = "";
+summaryError.textContent = "";
+success.textContent = "";
 
-  let valid = true;
+let valid = true;
 
-  if(service === ""){
+if(service === ""){
+serviceError.textContent =
+"Please select a service.";
+valid = false;
+}
 
-    serviceError.textContent =
-    "Please select a service.";
+if(summary.length < 10 ||
+summary.length > 120){
 
-    valid = false;
-  }
+summaryError.textContent =
+"Incident summary must be between 10 and 120 characters.";
 
-  if(summary.length < 10 ||
-     summary.length > 120){
+valid = false;
+}
 
-    summaryError.textContent =
-    "Incident summary must be between 10 and 120 characters.";
+if(valid){
 
-    valid = false;
-  }
+success.textContent =
+`Demo report accepted for ${service}.`;
 
-  if(valid){
+this.reset();
 
-    success.textContent =
-    `Demo report accepted for ${service}.`;
-
-  }
-
+document.getElementById(
+"charCount"
+).textContent = "0";
+}
 });
