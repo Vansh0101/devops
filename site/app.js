@@ -1,103 +1,142 @@
 const services = [
 {
-    name: "Employee Portal",
-    status: "Operational",
-    update: "Sign-in and navigation are working normally."
+name:"Employee Portal",
+status:"Operational",
+update:"Sign-in and navigation are working normally."
 },
 {
-    name: "Payments API",
-    status: "Degraded",
-    update: "Payment confirmations may take longer than usual."
+name:"Payments API",
+status:"Degraded",
+update:"Payment confirmations may take longer than usual."
 },
 {
-    name: "Notification Service",
-    status: "Outage",
-    update: "Email notifications are temporarily unavailable."
+name:"Notification Service",
+status:"Outage",
+update:"Email notifications are temporarily unavailable."
 }
 ];
 
-const tableBody = document.getElementById("serviceTableBody");
-const filter = document.getElementById("statusFilter");
+const tableBody =
+document.getElementById("serviceTableBody");
 
-function renderServices(selectedStatus = "All") {
+function renderServices(){
 
-    tableBody.innerHTML = "";
+const filter =
+document.getElementById("statusFilter").value;
 
-    const filtered =
-        selectedStatus === "All"
-        ? services
-        : services.filter(
-            service => service.status === selectedStatus
-        );
+const search =
+document.getElementById("searchBox")
+.value.toLowerCase();
 
-    filtered.forEach(service => {
+tableBody.innerHTML = "";
 
-        const row = document.createElement("tr");
+const filtered = services.filter(service => {
 
-        row.innerHTML = `
-            <td>${service.name}</td>
-            <td>
-                <span class="badge ${service.status.toLowerCase()}">
-                    ${service.status}
-                </span>
-            </td>
-            <td>${service.update}</td>
-        `;
+const statusMatch =
+filter === "All" ||
+service.status === filter;
 
-        tableBody.appendChild(row);
-    });
-}
+const searchMatch =
+service.name.toLowerCase()
+.includes(search);
 
-filter.addEventListener("change", () => {
-    renderServices(filter.value);
+return statusMatch && searchMatch;
 });
+
+filtered.forEach(service => {
+
+tableBody.innerHTML += `
+<tr>
+<td>${service.name}</td>
+
+<td>
+<span class="badge ${service.status.toLowerCase()}">
+${service.status}
+</span>
+</td>
+
+<td>${service.update}</td>
+</tr>
+`;
+});
+}
 
 renderServices();
 
-const form = document.getElementById("incidentForm");
+document
+.getElementById("statusFilter")
+.addEventListener("change", renderServices);
 
-form.addEventListener("submit", function(e){
+document
+.getElementById("searchBox")
+.addEventListener("input", renderServices);
 
-    e.preventDefault();
+const summary =
+document.getElementById("summary");
 
-    const service =
-        document.getElementById("serviceSelect").value;
+summary.addEventListener("input", () => {
 
-    const summary =
-        document.getElementById("summary").value.trim();
+document.getElementById("charCount")
+.textContent =
+summary.value.length;
 
-    const serviceError =
-        document.getElementById("serviceError");
+});
 
-    const summaryError =
-        document.getElementById("summaryError");
+document.getElementById("lastUpdated")
+.textContent =
+new Date().toLocaleString();
 
-    const success =
-        document.getElementById("successMessage");
+document
+.getElementById("incidentForm")
+.addEventListener("submit", function(e){
 
-    serviceError.textContent = "";
-    summaryError.textContent = "";
-    success.textContent = "";
+e.preventDefault();
 
-    let valid = true;
+const service =
+document.getElementById("serviceSelect")
+.value;
 
-    if(service === ""){
-        serviceError.textContent =
-            "Please select a service.";
-        valid = false;
-    }
+const summaryText =
+summary.value.trim();
 
-    if(summary.length < 10 || summary.length > 120){
-        summaryError.textContent =
-            "Incident summary must be between 10 and 120 characters.";
-        valid = false;
-    }
+const serviceError =
+document.getElementById("serviceError");
 
-    if(valid){
+const summaryError =
+document.getElementById("summaryError");
 
-        success.textContent =
-        `Demo report accepted for ${service}.`;
+const success =
+document.getElementById("successMessage");
 
-        form.reset();
-    }
+serviceError.textContent = "";
+summaryError.textContent = "";
+success.textContent = "";
+
+let valid = true;
+
+if(service === ""){
+serviceError.textContent =
+"Please select a service.";
+valid = false;
+}
+
+if(summaryText.length < 10 ||
+summaryText.length > 120){
+
+summaryError.textContent =
+"Summary must contain 10 to 120 characters.";
+valid = false;
+}
+
+if(valid){
+
+success.textContent =
+`✅ Demo report accepted for ${service}`;
+
+this.reset();
+
+document.getElementById(
+"charCount"
+).textContent = "0";
+}
 });
